@@ -101,8 +101,10 @@
         .lwc-heading { grid-column: 1 / -1; grid-row: 1; text-align: left; }
     }
     @media (max-width: 767px) {
-        .lwc-toolbar { grid-template-columns: 1fr; padding: 1rem .75rem; }
-        .lwc-switch { justify-self: stretch; }
+        .lwc-toolbar { grid-template-columns: minmax(0, 1fr) auto; padding: .75rem; }
+        .lwc-heading { grid-column: 1; font-size: 1.0625rem; line-height: 1.5rem; }
+        .lwc-nav { grid-column: 2; grid-row: 1; }
+        .lwc-switch { grid-column: 1 / -1; justify-self: stretch; }
         .lwc-switch button { flex: 1; padding: 0 .25rem; }
         .lwc-long { display: none; }
         .lwc-short { display: inline; }
