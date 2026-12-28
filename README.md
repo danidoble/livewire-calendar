@@ -280,3 +280,18 @@ If you discover any security related issues, please email santibanez.andres@gmai
 ## License
 
 The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+
+## Views: day, week, month and year
+
+With `:default-heading="true"` the toolbar lets the user switch between views. No changes are needed in existing
+components: `events()` keeps returning the events of the month in `startsAt`/`endsAt`, and the calendar calls it once for
+every month the active view touches.
+
+```blade
+<livewire:appointments-calendar :default-heading="true" view-mode="week" :view-modes="['week', 'month']" :max-events-per-day="4" />
+```
+
+Events accept an optional `theme` (`red`, `orange`, `yellow`, `green`, `blue`, `purple`) and `end`. When `date` has a time
+other than midnight it is displayed, and the day view groups events by it.
+
+Styles and drag and drop scripts are loaded by the component itself.

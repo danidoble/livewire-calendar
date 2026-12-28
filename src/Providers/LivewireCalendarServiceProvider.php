@@ -29,7 +29,8 @@ final class LivewireCalendarServiceProvider extends ServiceProvider
     private function addDirectives(): void
     {
         Blade::directive('livewireCalendarScripts', function () {
-            return view('livewire-calendar::Components.scripts')->render();
+            // Render at runtime: rendering here would compile a view inside another one's compilation
+            return "<?php echo view('livewire-calendar::Components.scripts')->render(); ?>";
         });
     }
 }

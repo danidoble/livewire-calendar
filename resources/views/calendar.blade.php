@@ -1,43 +1,28 @@
 <div
+        class="lwc"
         @if($pollMillis !== null && $pollAction !== null)
             wire:poll.{{ $pollMillis }}ms="{{ $pollAction }}"
         @elseif($pollMillis !== null)
             wire:poll.{{ $pollMillis }}ms
         @endif
 >
+    @include('livewire-calendar::assets')
+
     <div>
         @includeIf($beforeCalendarView)
     </div>
 
-    <div class="flex">
-        <div class="overflow-x-auto w-full">
-            <div class="inline-block min-w-full overflow-hidden">
-
-                <div class="w-full flex flex-row">
-                    @foreach($monthGrid->first() as $day)
-                        @unless($hideWeekends && $day->isWeekend())
-                            @include($dayOfWeekView, ['day' => $day])
-                        @endunless
-                    @endforeach
-                </div>
-
-                @foreach($monthGrid as $week)
-                    <div class="w-full flex flex-row">
-                        @foreach($week as $day)
-                            @unless($hideWeekends && $day->isWeekend())
-                                @include($dayView, [
-                                        'componentId' => $componentId,
-                                        'day' => $day,
-                                        'dayInMonth' => $day->isSameMonth($startsAt),
-                                        'isToday' => $day->isToday(),
-                                        'events' => $getEventsForDay($day, $events),
-                                    ])
-                            @endunless
-                        @endforeach
-                    </div>
-                @endforeach
-            </div>
-        </div>
+    <div class="lwc-body" wire:loading.class="lwc-busy"
+         wire:target="setViewMode, showDate, goToPrevious, goToNext, goToToday, goToPreviousMonth, goToNextMonth">
+        @if($viewMode === 'month')
+            @include('livewire-calendar::month')
+        @elseif($viewMode === 'year')
+            @include('livewire-calendar::year')
+        @elseif($viewMode === 'week')
+            @include('livewire-calendar::week')
+        @else
+            @include('livewire-calendar::single-day')
+        @endif
     </div>
 
     <div>

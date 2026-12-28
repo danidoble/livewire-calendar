@@ -1,18 +1,20 @@
+@php
+    $themes = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+    $theme = in_array($event['theme'] ?? null, $themes, true) ? $event['theme'] : 'default';
+    $time = $this->eventTime($event);
+    $description = $event['description'] ?? '';
+@endphp
 <div
         @if($eventClickEnabled)
-            wire:click.stop="onEventClick('{{ $event['id']  }}')"
+            wire:click.stop="openEvent('{{ $event['id'] }}', '{{ $eventMonth ?? $startsAt->format('Y-m') }}')"
         @endif
-        class="bg-white dark:bg-gray-950 rounded-lg border dark:border-gray-900 py-2 px-3 shadow-md dark:shadow-gray-800 cursor-pointer">
-
-    <p class="text-sm font-medium text-black dark:text-white">
-        {{ $event['title'] }}
-    </p>
-    <p class="mt-0 text-xs text-gray-600 dark:text-gray-400">
-        @if(isset($event['multiDay']) && $event['multiDay'] === true)
-            {{$event['date']->format('G:i')}} - {{$event['end']->format('G:i')}}
-        @endif
-    </p>
-    <p class="mt-2 text-xs text-gray-800 dark:text-gray-200">
-        {{ $event['description'] ?? 'No description' }}
-    </p>
+        title="{{ collect([$time, $event['title'], $description])->filter()->implode(' · ') }}"
+        class="lwc-event lwc-{{ $theme }} {{ ($compact ?? false) ? 'lwc-compact' : '' }}">
+    @if($time)
+        <span class="lwc-event-time">{{ $time }}</span>
+    @endif
+    <span class="lwc-event-title">{{ $event['title'] }}</span>
+    @if($description !== '')
+        <span class="lwc-event-text">{{ $description }}</span>
+    @endif
 </div>
