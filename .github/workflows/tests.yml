@@ -17,9 +17,19 @@ jobs:
         strategy:
             fail-fast: true
             matrix:
-                php: [ 8.1, 8.2, 8.3 ]
+                laravel: [ 10, 11, 12, 13 ]
+                livewire: [ 3, 4 ]
+                include:
+                    -   laravel: 10
+                        php: '8.1'
+                    -   laravel: 11
+                        php: '8.2'
+                    -   laravel: 12
+                        php: '8.3'
+                    -   laravel: 13
+                        php: '8.4'
 
-        name: Tests on PHP ${{ matrix.php }} - ${{ matrix.stability }}
+        name: Laravel ${{ matrix.laravel }} - Livewire ${{ matrix.livewire }} - PHP ${{ matrix.php }}
 
         steps:
             -   name: Checkout
@@ -34,7 +44,10 @@ jobs:
                     coverage: none
 
             -   name: Install Dependencies
-                run: composer install -q --no-ansi --no-interaction --no-scripts --no-suggest --no-progress --prefer-dist
+                # Older Laravel versions have advisories, and Composer refuses to install them by default
+                run: |
+                    composer config policy.advisories.block false
+                    composer update --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --with "laravel/framework:^${{ matrix.laravel }}.0" --with "livewire/livewire:^${{ matrix.livewire }}.0"
 
             -   name: Get Composer cache directory
                 id: composer-cache

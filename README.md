@@ -19,8 +19,9 @@ composer require danidoble/livewire-calendar
 
 ## Requirements
 
-* Laravel 10 or higher
-* Livewire 3.4 or higher
+* PHP 8.1 or higher
+* Laravel 10, 11, 12 or 13
+* Livewire 3 (3.4 or higher) or 4
 
 This package uses `livewire/livewire` (https://laravel-livewire.com/) under the hood.
 
