@@ -164,6 +164,7 @@ test('attributes never leak into the visible text', function (string $mode) {
     $html = monthlyCalendar()->call('setViewMode', $mode)->html();
 
     expect($html)->toContain('ondrop=')
-        ->and(strip_tags($html))->not->toContain('ondrag')->not->toContain('wire:click')
+        ->and(strip_tags($html))->not->toContain('ondrag')
+        ->and(strip_tags($html))->not->toContain('wire:click')
         ->and(preg_match('/<[a-z][^<>]*<!--/', $html))->toBe(0);
 })->with(['month', 'week']);

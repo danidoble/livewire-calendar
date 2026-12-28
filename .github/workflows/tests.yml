@@ -40,7 +40,7 @@ jobs:
                 with:
                     php-version: ${{ matrix.php }}
                     extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, intl, pdo, sqlite, xdebug
-                    tools: composer:v2, phpstan
+                    tools: composer:v2
                     coverage: none
 
             -   name: Install Dependencies
